@@ -1,0 +1,590 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ================== ПЕРЕМЕННЫЕ ТЕМЫ ================== */
+:root {
+  --bg: #0b0f19;
+  --card-bg: #0f1425;
+  --text: #ffffff;
+  --accent: #4f6bff;
+}
+
+body.light {
+  --bg: #ffffff;
+  --card-bg: #f3f5ff;
+  --text: #0b0f19;
+}
+
+/* ================== ОБЩЕЕ ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ================== ШАПКА ================== */
+.header {
+ .header {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 12px 24px; /* ← уменьшаем */
+}
+
+  
+
+  /* width: 100%;
+  background: linear-gradient(
+    90deg,
+    #052348,
+    #1d386a,
+    #14243c,
+    #1f344d,
+    #44447c
+  );
+  padding: 16px 0;
+} */
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-img {
+  height: 200px;      /* ← ключевая строка */
+  width: auto;       /* сохраняет пропорции */
+  object-fit: contain;
+}
+
+
+
+.contacts-wrapper {
+  position: relative;
+}
+
+.contacts-btn {
+  cursor: pointer;
+  font-size: 15px;
+  opacity: .9;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+
+.contacts-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #4B0082;
+  transition: width .25s ease;
+}
+
+.contacts-btn:hover::after {
+  width: 100%;
+}
+
+.contacts-dropdown {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 280px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+  display: none;
+  z-index: 100;
+}
+
+.contacts-dropdown.show {
+  display: block;
+}
+
+.contact-item {
+  display: block;
+  padding: 8px 6px;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.contact-item:hover {
+  background: rgba(79,107,255,.1);
+}
+
+.contact-item span {
+  display: block;
+  font-size: 12px;
+  opacity: .7;
+}
+
+.contacts-link {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.search {
+  width: 520px;   /* ← можно 500–600px */
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+}
+
+
+
+
+/* ================== НАВИГАЦИЯ ================== */
+.tabs-wrapper {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* 🔹 КНОПКА КАТАЛОГ — ВСЕГДА ОДИН ЦВЕТ */
+.catalog-tab {
+  background: #00CED1; /* ← твой цвет */
+  color: #ffffff;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* 🔹 ВКЛАДКИ */
+.tab {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #e5e5e5 inset;
+}
+
+/* Активная вкладка */
+.tab.active {
+  background: #e6e6e6;
+  font-weight: 600;
+}
+
+/* ❗ Темы НЕ влияют на вкладки */
+body:not(.light) .tab {
+  background: #ffffff;
+  color: #000000;
+}
+
+body:not(.light) .tab.active {
+  background: #e6e6e6;
+}
+
+
+/* ================== СЛАЙДЕР ================== */
+.promo-slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px; /* ← было меньше, делаем больше */
+  background: linear-gradient(135deg, #6f79ff, #7b6cff);
+  border-radius: 28px;
+  padding: 40px 60px;
+  margin: 20px;
+}
+
+
+/* Текст НЕ МЕНЯЕТСЯ */
+.promo-text {
+  color: #fff;
+  max-width: 40%;
+}
+
+.promo-text h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+/* КВАДРАТНЫЙ СЛАЙД */
+.promo-image {
+  width: 360px;
+  height: 360px;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Картинки */
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.slide-img.active {
+  opacity: 1;
+}
+
+
+/* ================== Кантакты карта  ================== */
+.map-section {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6f79ff, #7b6cff);
+  color: #ffffff;
+}
+
+/* Левая часть */
+.map-info {
+  width: 35%;
+}
+
+.map-info h3 {
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+
+.map-info p {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+/* Отдел продаж */
+.sales a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sales a:hover {
+  text-decoration: underline;
+}
+
+/* Кнопка */
+.map-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 18px;
+  background: #ffffff;
+  color: #0a57c7;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Карта */
+.map-frame {
+  width: 65%;
+  height: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+/* ================== Карточки  ================== */
+.section-title {
+  font-size: 22px;
+  margin: 40px 0 20px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  color: #000;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.sku {
+  font-size: 12px;
+  color: #777;
+}
+
+.product-info h3 {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #0a57c7;
+  font-weight: 600;
+}
+
+.fav {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+
+/* ================== Новости  ================== */
+.news-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.news-slider {
+  overflow: hidden;
+  width: 100%;
+}
+
+.news-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.6s ease;
+}
+
+.news-card {
+  min-width: 260px;
+  background: #ffffff;
+  color: #000;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.news-card h3 {
+  font-size: 14px;
+  margin: 10px;
+}
+
+.news-card p {
+  font-size: 12px;
+  color: #555;
+  margin: 0 10px 12px;
+}
+
+/* Кнопки */
+.news-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.news-btn.prev {
+  margin-right: 12px;
+}
+
+.news-btn.next {
+  margin-left: 12px;
+}
+
+
+/* ================== ФУТЕР ================== */
+.footer {
+  background: #2f3846;
+  color: #ffffff;
+  margin-top: 60px;
+}
+
+/* Верхняя часть */
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 40px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.footer-col h4 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.footer-col a {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #cfd6e1;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+/* Нижняя часть */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  font-size: 14px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 24px;
+}
+
+.social {
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: .9;
+}
+
+.social:hover {
+  opacity: 1;
+
+
+}
+
+/* ===== АНИМИРОВАННЫЙ ФОН ===== */
+
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  /* ТЁМНАЯ ТЕМА (по умолчанию) */
+  background: linear-gradient(
+    120deg,
+    #000000,
+    #0b1a3a,
+    #4b0082,
+    #ffd84d
+  );
+
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease-in-out infinite;
+  transition: background 0.6s ease;
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+body.light .animated-bg {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #3b6cff,
+    #ff0101
+  );
+
+  background-size: 400% 400%;
+  animation: gradientFlow 16s ease-in-out infinite;
+}
+
+/* ===== АНИМИРОВАННОЕ ПЕРЕЛИВАНИЕ ===== */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ОБЯЗАТЕЛЬНО: body без фона */
+body {
+  background: transparent !important;
+}
+
+
